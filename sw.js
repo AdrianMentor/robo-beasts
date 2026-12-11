@@ -1,6 +1,6 @@
-const VERSION='sfd-v43';
+const VERSION='sfd-v44';
 const CACHE='sfd-'+VERSION;
-// v43 update path: never let the HTTP cache (GitHub Pages sends max-age=600) or an old copy answer for the app shell.
+// v43+ update path (unchanged in v44): never let the HTTP cache (GitHub Pages sends max-age=600) or an old copy answer for the app shell.
 // Same-origin GETs are revalidated with the server on every load (cheap 304 when unchanged); sw.js itself is fetched with no-store.
 // Saves live in localStorage and are never touched here.
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>fetch('./index.html',{cache:'no-cache'}).then(r=>{if(r&&r.ok)return c.put('./index.html',r);})).catch(()=>{}).then(()=>self.skipWaiting()));});
